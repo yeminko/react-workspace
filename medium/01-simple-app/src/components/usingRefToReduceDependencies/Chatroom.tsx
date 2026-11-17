@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 interface Props {
   roomId: string;
@@ -6,11 +6,10 @@ interface Props {
 }
 
 export default function Chatroom({ roomId, nightTheme }: Props) {
-  const nightThemeRef = useRef(nightTheme);
-  nightThemeRef.current = nightTheme;
+  const isNightTheme = useEffectEvent(() => nightTheme);
 
   useEffect(() => {
-    if (nightThemeRef.current) {
+    if (isNightTheme()) {
       console.log(`Good night from room ${roomId}`);
     } else {
       console.log(`Good day from room ${roomId}.`);
