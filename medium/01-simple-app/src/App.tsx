@@ -1,5 +1,5 @@
-import Chat from "./components/usingRefToReduceDependencies/Chat";
+import StaleClosure from "./components/staleClosure/StaleClosure";
 
 export default function App() {
-  return <Chat />;
+  return <StaleClosure />;
 }
